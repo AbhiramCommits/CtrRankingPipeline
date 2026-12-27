@@ -1,0 +1,27 @@
+Wrote split=train -> data/parquet/train
+Wrote split=validation -> data/parquet/validation
+Wrote split=test -> data/parquet/test
+split=train      rows=810282 positive_rate=0.0337
+split=validation rows=94672 positive_rate=0.0399
+split=test       rows=95046 positive_rate=0.0415
+day=00 positive_rate=0.0270
+day=01 positive_rate=0.0289
+day=02 positive_rate=0.0284
+day=03 positive_rate=0.0293
+day=04 positive_rate=0.0314
+day=05 positive_rate=0.0315
+day=06 positive_rate=0.0306
+day=07 positive_rate=0.0338
+day=08 positive_rate=0.0343
+day=09 positive_rate=0.0353
+day=10 positive_rate=0.0360
+day=11 positive_rate=0.0366
+day=12 positive_rate=0.0361
+day=13 positive_rate=0.0379
+day=14 positive_rate=0.0389
+day=15 positive_rate=0.0383
+day=16 positive_rate=0.0388
+day=17 positive_rate=0.0386
+day=18 positive_rate=0.0413
+day=19 positive_rate=0.0404
+day=20 positive_rate=0.0425

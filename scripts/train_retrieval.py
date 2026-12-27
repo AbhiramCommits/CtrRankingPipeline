@@ -37,6 +37,7 @@ from torch.utils.data import TensorDataset
 from ctr.config import load_yaml
 from ctr.data.ingest import build_spark_session
 from ctr.data.synthetic import CATEGORICAL_FEATURES
+from ctr.features.pit import PIT_KEY_COLUMNS
 from ctr.features.transforms import load_feature_stats
 from ctr.models.data import load_split_arrays
 from ctr.retrieval.index import (
@@ -56,6 +57,7 @@ from ctr.retrieval.two_tower import (
     CONTEXT_FIELDS,
     TwoTower,
     TwoTowerConfig,
+    context_numeric_indices,
     train_two_tower,
 )
 
@@ -169,6 +171,7 @@ def main(argv=None) -> int:
             context_fields=CONTEXT_FIELDS,
             context_vocab_sizes={f: vocab_sizes[f] for f in CONTEXT_FIELDS},
             numeric_dim=numeric_dim,
+            numeric_indices=context_numeric_indices(PIT_KEY_COLUMNS),
             ad_fields=AD_IDENTITY_FIELDS,
             ad_vocab_sizes={f: vocab_sizes[f] for f in AD_IDENTITY_FIELDS},
             embedding_dim=cfg.embedding_dim,

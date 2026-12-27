@@ -49,6 +49,7 @@ from ctr.eval.report import (
 from ctr.models.baselines import lgb_predict
 from ctr.models.data import index_columns
 from ctr.models.dlrm import DLRM
+from ctr.retrieval.two_tower import AD_IDENTITY_FIELDS
 
 logger = logging.getLogger("ctr.eval")
 
@@ -134,7 +135,14 @@ def main(argv=None) -> int:
 
     logger.info("Evaluating the two-stage retrieval -> ranking pipeline")
     retrieval = evaluate_retrieval_stage(
-        frame, retrieval_artifacts, recall_ks=recall_ks, search_k=search_k
+        frame,
+        retrieval_artifacts,
+        recall_ks=recall_ks,
+        search_k=search_k,
+        train_frame=pd.read_parquet(
+            os.path.join(features_root, "train"),
+            columns=["label", *(f"{f}_idx" for f in AD_IDENTITY_FIELDS)],
+        ),
     )
     logger.info(
         "retrieval recall=%s mrr@%d=%.4f p@1=%.4f",

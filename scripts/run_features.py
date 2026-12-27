@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pyspark.sql import functions as F
 
 from ctr.config import load_yaml
-from ctr.data.ingest import SPLIT_NAMES, build_spark_session
+from ctr.data.ingest import SPLIT_COLUMN, SPLIT_NAMES, build_spark_session
 from ctr.data.synthetic import LABEL_COLUMN
 from ctr.features.pit import PIT_KEY_COLUMNS, PitConfig, add_pit_features
 from ctr.features.transforms import (
@@ -98,10 +98,17 @@ def main(argv=None) -> int:
             for name in (f"{key}_impressions", f"{key}_ctr")
         ]
 
+        history = None
+        for split in SPLIT_NAMES:
+            part = spark.read.parquet(os.path.join(input_root, split)).withColumn(
+                SPLIT_COLUMN, F.lit(split)
+            )
+            history = part if history is None else history.unionByName(part)
+        history = add_pit_features(history, pit, prior_ctr).cache()
+
         last_features = None
         for split in SPLIT_NAMES:
-            split_df = spark.read.parquet(os.path.join(input_root, split))
-            split_df = add_pit_features(split_df, pit, prior_ctr)
+            split_df = history.filter(F.col(SPLIT_COLUMN) == split)
             features = build_feature_frame(
                 split_df, cfg, stats["numeric"], vocabs, extra_numeric=pit_columns
             )

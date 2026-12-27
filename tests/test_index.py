@@ -71,3 +71,11 @@ def test_index_persistence_and_retrieve_roundtrip(tmp_path):
     assert top_ids[0][0] == "a5"
     assert len(scores[0]) == 2
     assert scores[0][0] >= scores[0][1]
+
+
+def test_short_results_do_not_return_the_last_ad():
+    vectors = np.eye(3, dtype=np.float32)
+    service = RetrievalIndex(_IdentityModel(), build_flat_index(vectors), ["a", "b", "c"])
+    ids, scores = service.retrieve((torch.zeros(1, 1), torch.from_numpy(vectors[:1])), k=5)
+    assert sorted(ids[0]) == ["a", "b", "c"]
+    assert len(scores[0]) == 3

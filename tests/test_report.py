@@ -8,6 +8,7 @@ import numpy as np
 from ctr.eval.report import (
     plot_reliability,
     plot_roc,
+    recall_at,
     render_markdown,
     write_report,
 )
@@ -83,3 +84,9 @@ def test_plots_are_written(tmp_path):
     rel_path = plot_reliability(str(tmp_path), y, predictions, n_buckets=10)
     assert os.path.isfile(roc_path)
     assert os.path.isfile(rel_path)
+
+
+def test_recall_does_not_count_missing_ads_as_hits():
+    ranks = np.array([1, 10, 50, -1])
+    assert recall_at(ranks, 10) == 0.5
+    assert recall_at(ranks, 100) == 0.75

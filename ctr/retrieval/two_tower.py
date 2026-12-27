@@ -3,8 +3,7 @@
 Architecture
 ------------
 * **Context tower**: embeddings over the context categorical fields plus the
-  numeric feature block (transformed integers + point-in-time aggregates),
-  fed through an MLP and L2-normalized to ``output_dim`` (default 64).
+  numeric features that do not depend on the ad, fed through an MLP and L2-normalized to ``output_dim`` (default 64).
 * **Ad tower**: embeddings over the ad identity fields only (``C1``
   advertiser, ``C6`` campaign, ``C9`` creative), same MLP + normalization.
 
@@ -16,10 +15,9 @@ batch are negatives, giving the sampled-softmax / cross-entropy objective
 without an explicit negative sampler. Ranking quality is logged as in-batch
 recall@k on a held-out (validation) set of positives.
 
-Note on PIT features: the rolling CTR/impression aggregates are
-pair-specific (they depend on the ad identity). Folding them into the
-context tower is a deliberate simplification for this exercise; in a
-production two-tower, pair-specific features belong to the ranking stage.
+The numeric block also holds rolling counts for the advertiser, campaign and
+creative of the row's own ad. Those would tell the context tower which ad to
+find, so it only reads the columns in ``numeric_indices``.
 """
 
 from __future__ import annotations
@@ -37,7 +35,7 @@ import torch.nn.functional as F
 from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 
-from ctr.data.synthetic import CATEGORICAL_FEATURES
+from ctr.data.synthetic import CATEGORICAL_FEATURES, INTEGER_FEATURES
 from ctr.models.common import MLP, resolve_device
 
 logger = logging.getLogger(__name__)
@@ -48,6 +46,19 @@ CONTEXT_FIELDS: tuple[str, ...] = tuple(
     field for field in CATEGORICAL_FEATURES if field not in AD_IDENTITY_FIELDS
 )
 TOWER_OUTPUT_DIM = 64
+
+
+def context_numeric_indices(pit_keys: Sequence[str]) -> list[int]:
+    """Positions in the numeric block that say nothing about the row's own ad.
+
+    The block is the 13 integers, then impressions and CTR for each PIT key.
+    """
+    indices = list(range(len(INTEGER_FEATURES)))
+    for i, key in enumerate(pit_keys):
+        if key not in AD_IDENTITY_FIELDS:
+            first = len(INTEGER_FEATURES) + 2 * i
+            indices += [first, first + 1]
+    return indices
 
 
 class Tower(nn.Module):
@@ -101,8 +112,12 @@ class TwoTower(nn.Module):
         embedding_dim: int = 32,
         tower_mlp_dims: Sequence[int] = (256, 128),
         output_dim: int = TOWER_OUTPUT_DIM,
+        numeric_indices: Sequence[int] | None = None,
     ):
         super().__init__()
+        self.numeric_indices = list(
+            range(numeric_dim) if numeric_indices is None else numeric_indices
+        )
         self.context_fields = list(context_fields)
         self.context_vocab_sizes = dict(context_vocab_sizes)
         self.numeric_dim = int(numeric_dim)
@@ -117,7 +132,7 @@ class TwoTower(nn.Module):
             embedding_dim,
             tower_mlp_dims,
             output_dim,
-            numeric_dim=numeric_dim,
+            numeric_dim=len(self.numeric_indices),
         )
         self.ad_tower = Tower(
             ad_fields, ad_vocab_sizes, embedding_dim, tower_mlp_dims, output_dim
@@ -134,6 +149,7 @@ class TwoTower(nn.Module):
             "embedding_dim": self.embedding_dim,
             "tower_mlp_dims": self.tower_mlp_dims,
             "output_dim": self.output_dim,
+            "numeric_indices": self.numeric_indices,
         }
 
     @classmethod
@@ -153,13 +169,20 @@ class TwoTower(nn.Module):
         ad_cats: torch.Tensor,
     ) -> tuple[torch.Tensor, torch.Tensor]:
         return (
-            self.context_tower(context_cats, context_numeric),
+            self.embed_context_with_grad(context_cats, context_numeric),
             self.ad_tower(ad_cats),
+        )
+
+    def embed_context_with_grad(
+        self, context_cats: torch.Tensor, context_numeric: torch.Tensor
+    ) -> torch.Tensor:
+        return self.context_tower(
+            context_cats, context_numeric[:, self.numeric_indices]
         )
 
     @torch.no_grad()
     def embed_context(self, context_cats: torch.Tensor, context_numeric: torch.Tensor):
-        return self.context_tower(context_cats, context_numeric)
+        return self.embed_context_with_grad(context_cats, context_numeric)
 
     @torch.no_grad()
     def embed_ad(self, ad_cats: torch.Tensor):
@@ -251,6 +274,7 @@ def train_two_tower(
     os.makedirs(artifact_dir, exist_ok=True)
 
     best_recall = -1.0
+    best_val_recall: dict[int, float] = {}
     best_state = copy.deepcopy(model.state_dict())
     history = []
 
@@ -288,6 +312,7 @@ def train_two_tower(
         )
         if recalls[max(cfg.recall_ks)] > best_recall:
             best_recall = recalls[max(cfg.recall_ks)]
+            best_val_recall = recalls
             best_state = copy.deepcopy(model.state_dict())
 
     model.load_state_dict(best_state)
@@ -295,7 +320,7 @@ def train_two_tower(
     if hasattr(model, "config"):
         checkpoint["model_config"] = model.config()
     torch.save(checkpoint, os.path.join(artifact_dir, "model.pt"))
-    metrics = {"history": history, "final_val_recall": recalls}
+    metrics = {"history": history, "best_val_recall": best_val_recall}
     with open(os.path.join(artifact_dir, "metrics.json"), "w", encoding="utf-8") as fh:
         json.dump(metrics, fh, indent=2)
     logger.info("Best validation recall@%d: %.4f", max(cfg.recall_ks), best_recall)

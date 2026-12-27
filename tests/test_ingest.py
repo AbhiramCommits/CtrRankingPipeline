@@ -2,6 +2,7 @@
 
 import datetime
 
+import pandas as pd
 import pytest
 
 from ctr.data.ingest import (
@@ -14,6 +15,8 @@ from ctr.data.ingest import (
     split_name_for_day,
 )
 from ctr.data.synthetic import ALL_COLUMNS, SyntheticConfig, generate_synthetic
+from ctr.features.pit import PitConfig, add_pit_features
+from scripts.download_criteo import to_pipeline_schema
 
 EXPECTED_FIELD_TYPES = {
     "label": "integer",
@@ -103,3 +106,27 @@ def test_end_to_end_ingest(tmp_path, spark):
     # Missing values survived as SQL NULLs (I6 is ~15% empty in the generator).
     assert stats["null_rates"]["I6"] > 0.05
     assert stats["null_rates"]["C1"] > 0.01
+
+
+def test_real_days_are_kept_and_same_day_clicks_stay_hidden(tmp_path, spark):
+    days = [0, 0, 1, 1, 2]
+    frame = pd.DataFrame({col: ["a"] * len(days) for col in ALL_COLUMNS})
+    frame["label"] = [1, 0, 1, 1, 0]
+    for i in range(1, 14):
+        frame[f"I{i}"] = 1
+    raw = tmp_path / "criteo.parquet"
+    to_pipeline_schema(frame, 0).assign(event_day=days).to_parquet(raw, index=False)
+    cfg = IngestConfig(
+        raw_path=str(raw), parquet_root=str(tmp_path / "out"),
+        base_ts="2015-02-15 00:00:00", days=3, train_days=1, validation_days=1, test_days=1,
+    )
+    stats = run(spark, cfg)
+    assert [stats["splits"][s]["rows"] for s in ("train", "validation", "test")] == [2, 2, 1]
+
+    rows = None
+    for split in ("train", "validation", "test"):
+        part = spark.read.parquet(str(tmp_path / "out" / split))
+        rows = part if rows is None else rows.unionByName(part)
+    pit = add_pit_features(rows, PitConfig(key_columns=("C1",)), prior_ctr=0.5)
+    seen = {r["event_day"]: r["C1_impressions"] for r in pit.collect()}
+    assert seen == {0: 0, 1: 2, 2: 2}

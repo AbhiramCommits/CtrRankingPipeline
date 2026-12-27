@@ -3,7 +3,12 @@
 import torch
 import torch.nn.functional as F
 
-from ctr.retrieval.two_tower import TwoTower, in_batch_loss, recall_at_k
+from ctr.retrieval.two_tower import (
+    TwoTower,
+    context_numeric_indices,
+    in_batch_loss,
+    recall_at_k,
+)
 
 
 def make_model():
@@ -64,3 +69,21 @@ def test_in_batch_loss_decreases_over_50_steps():
 def test_recall_at_k_is_perfect_for_identical_embeddings():
     u = F.normalize(torch.randn(8, 16), dim=-1)
     assert recall_at_k(u, u, k=1) == 1.0
+
+
+def test_context_tower_ignores_the_ads_own_history():
+    indices = context_numeric_indices(["C1", "C6", "C9", "C14"])
+    assert indices == [*range(13), 19, 20]
+    model = TwoTower(
+        context_fields=["C2"],
+        context_vocab_sizes={"C2": 5},
+        numeric_dim=21,
+        ad_fields=["C1"],
+        ad_vocab_sizes={"C1": 5},
+        numeric_indices=indices,
+    )
+    cats = torch.zeros(1, 1, dtype=torch.long)
+    numeric = torch.randn(1, 21)
+    changed = numeric.clone()
+    changed[:, 13:19] += 1.0
+    assert torch.equal(model.embed_context(cats, numeric), model.embed_context(cats, changed))
