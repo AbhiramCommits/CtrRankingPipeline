@@ -1,11 +1,9 @@
 name: real-criteo
 
 # Trains and scores the pipeline on real Criteo logs and on synthetic data.
-# Started by hand, because it takes about an hour.
+# Started by hand, because it takes about 20 minutes.
 on:
   workflow_dispatch:
-  push:
-    branches: ["feat/real-criteo"]
 
 permissions:
   contents: read

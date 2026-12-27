@@ -1,0 +1,47 @@
+{
+  "requests_from": "test rows",
+  "load_test": {
+    "concurrency": 8,
+    "duration_seconds": 30.013,
+    "requests": 15392,
+    "qps": 512.84,
+    "degraded_requests": 0,
+    "latency_ms": {
+      "p50": 15.359,
+      "p95": 16.41,
+      "p99": 18.741,
+      "mean": 15.375
+    },
+    "server_side_split_ms": {
+      "retrieval_mean": 0.424,
+      "ranking_mean": 0.914
+    }
+  },
+  "batch_sweep": [
+    {
+      "batch_size": 1,
+      "mean_latency_ms": 2.424,
+      "items_scored_per_second": 412.6
+    },
+    {
+      "batch_size": 8,
+      "mean_latency_ms": 16.423,
+      "items_scored_per_second": 487.1
+    },
+    {
+      "batch_size": 32,
+      "mean_latency_ms": 75.304,
+      "items_scored_per_second": 424.9
+    },
+    {
+      "batch_size": 128,
+      "mean_latency_ms": 321.169,
+      "items_scored_per_second": 398.5
+    },
+    {
+      "batch_size": 512,
+      "mean_latency_ms": 1313.127,
+      "items_scored_per_second": 389.9
+    }
+  ]
+}

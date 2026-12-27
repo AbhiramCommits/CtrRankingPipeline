@@ -1,0 +1,1274 @@
+{
+  "global": {
+    "dlrm": {
+      "auc": 0.5486478510874309,
+      "logloss": 0.17403552007223652,
+      "ne": 1.008301313705545,
+      "ece": 0.009508138622236428,
+      "gauc": 0.5488319451938511,
+      "calibration_ratio": 0.8452491099912652,
+      "volume": 95046
+    },
+    "logistic_regression": {
+      "auc": 0.5720160478724077,
+      "logloss": 0.18278885498631908,
+      "ne": 1.0590150937977392,
+      "ece": 0.02049095002861415,
+      "gauc": 0.5687070738547413,
+      "calibration_ratio": 0.8601345977145529,
+      "volume": 95046
+    },
+    "lightgbm": {
+      "auc": 0.5847374606317419,
+      "logloss": 0.1718229605897022,
+      "ne": 0.9954825130838958,
+      "ece": 0.007918027737316197,
+      "gauc": 0.5808174683726037,
+      "calibration_ratio": 0.8092569361948159,
+      "volume": 95046
+    }
+  },
+  "slices": {
+    "dlrm": {
+      "user_segment_decile": [
+        {
+          "slice": "user_segment_decile_0",
+          "volume": 86545,
+          "auc": 0.5489353818056297,
+          "logloss": 0.17323848267966258,
+          "ne": 1.007802516587402,
+          "calibration_ratio": 0.8506860122948114,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_1",
+          "volume": 3237,
+          "auc": 0.5435792439953329,
+          "logloss": 0.18707499222247867,
+          "ne": 1.012424935723859,
+          "calibration_ratio": 0.7954035352180604,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_2",
+          "volume": 1632,
+          "auc": 0.5748544416902058,
+          "logloss": 0.14747881461299317,
+          "ne": 1.0006661809526844,
+          "calibration_ratio": 1.0437591051005506,
+          "flags": []
+        },
+        {
+          "slice": "user_segment_decile_3",
+          "volume": 1071,
+          "auc": 0.4486556527372854,
+          "logloss": 0.17294989878915662,
+          "ne": 1.0453713979724373,
+          "calibration_ratio": 0.8546924703821007,
+          "flags": [
+            "calibration",
+            "auc_below_global"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_4",
+          "volume": 773,
+          "auc": 0.5525851938895417,
+          "logloss": 0.19389241847246122,
+          "ne": 1.0089021092411168,
+          "calibration_ratio": 0.7039691991852344,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_5",
+          "volume": 594,
+          "auc": 0.5755687973997833,
+          "logloss": 0.18135028119966115,
+          "ne": 1.008909053768201,
+          "calibration_ratio": 0.7553306236110914,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_6",
+          "volume": 435,
+          "auc": 0.6606853203568532,
+          "logloss": 0.21200369733639057,
+          "ne": 0.9931207279383786,
+          "calibration_ratio": 0.5924661263513069,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_7",
+          "volume": 364,
+          "auc": 0.5446224256292906,
+          "logloss": 0.21422880172523664,
+          "ne": 1.0453429439740074,
+          "calibration_ratio": 0.6316307319916392,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_8",
+          "volume": 198,
+          "auc": 0.5625,
+          "logloss": 0.2773857056232726,
+          "ne": 1.085810942318756,
+          "calibration_ratio": 0.4513799315983696,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_9",
+          "volume": 197,
+          "auc": 0.5297619047619048,
+          "logloss": 0.1738825990056066,
+          "ne": 1.0235901927359314,
+          "calibration_ratio": 0.821228364133276,
+          "flags": [
+            "calibration"
+          ]
+        }
+      ],
+      "placement_decile": [
+        {
+          "slice": "placement_decile_0",
+          "volume": 87216,
+          "auc": 0.5504958862870477,
+          "logloss": 0.17330454543817506,
+          "ne": 1.0076960734603386,
+          "calibration_ratio": 0.8462945001101536,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "placement_decile_1",
+          "volume": 2885,
+          "auc": 0.5641376512813667,
+          "logloss": 0.19783715802509974,
+          "ne": 1.0082803367844777,
+          "calibration_ratio": 0.7618351843614709,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "placement_decile_2",
+          "volume": 1481,
+          "auc": 0.4769913005549228,
+          "logloss": 0.1704131264352894,
+          "ne": 1.0310941964161324,
+          "calibration_ratio": 0.9272173209806327,
+          "flags": [
+            "auc_below_global"
+          ]
+        },
+        {
+          "slice": "placement_decile_3",
+          "volume": 995,
+          "auc": 0.5010137875101379,
+          "logloss": 0.15822139823341122,
+          "ne": 1.0167760988136867,
+          "calibration_ratio": 0.9952419241890311,
+          "flags": [
+            "auc_below_global"
+          ]
+        },
+        {
+          "slice": "placement_decile_4",
+          "volume": 727,
+          "auc": 0.5832822399346005,
+          "logloss": 0.16249896446670983,
+          "ne": 0.9957417517501971,
+          "calibration_ratio": 0.9328230242910129,
+          "flags": []
+        },
+        {
+          "slice": "placement_decile_5",
+          "volume": 571,
+          "auc": 0.44900432900432896,
+          "logloss": 0.1632526900041373,
+          "ne": 1.0361020323865548,
+          "calibration_ratio": 0.9691842705277459,
+          "flags": [
+            "auc_below_global"
+          ]
+        },
+        {
+          "slice": "placement_decile_6",
+          "volume": 404,
+          "auc": 0.4044329303396661,
+          "logloss": 0.19306779787581776,
+          "ne": 1.0598939314358389,
+          "calibration_ratio": 0.782087868053673,
+          "flags": [
+            "calibration",
+            "auc_below_global"
+          ]
+        },
+        {
+          "slice": "placement_decile_7",
+          "volume": 364,
+          "auc": 0.5656862745098039,
+          "logloss": 0.2538014157328282,
+          "ne": 1.0444832645198587,
+          "calibration_ratio": 0.5264858596880609,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "placement_decile_8",
+          "volume": 202,
+          "auc": 0.6658163265306123,
+          "logloss": 0.1296116422067552,
+          "ne": 0.9693623699279398,
+          "calibration_ratio": 1.1421855840211115,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "placement_decile_9",
+          "volume": 201,
+          "auc": 0.49594907407407407,
+          "logloss": 0.1888546412964756,
+          "ne": 1.0329149371605209,
+          "calibration_ratio": 0.8317345554629962,
+          "flags": [
+            "calibration",
+            "auc_below_global"
+          ]
+        }
+      ],
+      "pit_impression_decile": [
+        {
+          "slice": "pit_impression_decile_0",
+          "volume": 24291,
+          "auc": 0.5592576663369319,
+          "logloss": 0.178397292920121,
+          "ne": 1.0091087816859965,
+          "calibration_ratio": 0.7663861154721906,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "pit_impression_decile_1",
+          "volume": 14832,
+          "auc": 0.543063265860431,
+          "logloss": 0.1567686748090952,
+          "ne": 1.0069181100698614,
+          "calibration_ratio": 0.966874897202522,
+          "flags": []
+        },
+        {
+          "slice": "pit_impression_decile_2",
+          "volume": 10280,
+          "auc": 0.5435370235505651,
+          "logloss": 0.18159637274994467,
+          "ne": 1.0153103982067078,
+          "calibration_ratio": 0.7863380920185689,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "pit_impression_decile_3",
+          "volume": 10056,
+          "auc": 0.5675371036562169,
+          "logloss": 0.17108100664799625,
+          "ne": 0.9985472361144644,
+          "calibration_ratio": 0.8438741786858703,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "pit_impression_decile_4",
+          "volume": 9091,
+          "auc": 0.5433875318904798,
+          "logloss": 0.17362248093283053,
+          "ne": 1.008019604695206,
+          "calibration_ratio": 0.8920655780610569,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "pit_impression_decile_5",
+          "volume": 7625,
+          "auc": 0.5749239313642867,
+          "logloss": 0.18055029213681562,
+          "ne": 0.9994138018924758,
+          "calibration_ratio": 0.842628022087627,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "pit_impression_decile_6",
+          "volume": 5938,
+          "auc": 0.516490368689834,
+          "logloss": 0.19366552174083326,
+          "ne": 1.0217565346361357,
+          "calibration_ratio": 0.8056333378444702,
+          "flags": [
+            "calibration",
+            "auc_below_global"
+          ]
+        },
+        {
+          "slice": "pit_impression_decile_7",
+          "volume": 4697,
+          "auc": 0.5174014805553225,
+          "logloss": 0.16120493656408155,
+          "ne": 1.0174750172891547,
+          "calibration_ratio": 1.0185371534417158,
+          "flags": [
+            "auc_below_global"
+          ]
+        },
+        {
+          "slice": "pit_impression_decile_8",
+          "volume": 4216,
+          "auc": 0.499972120513726,
+          "logloss": 0.17516178463908869,
+          "ne": 1.0230400493297735,
+          "calibration_ratio": 0.8876246155718761,
+          "flags": [
+            "calibration",
+            "auc_below_global"
+          ]
+        },
+        {
+          "slice": "pit_impression_decile_9",
+          "volume": 4020,
+          "auc": 0.576660849077863,
+          "logloss": 0.1728337333563215,
+          "ne": 1.000108250684125,
+          "calibration_ratio": 0.8479613864872448,
+          "flags": [
+            "calibration"
+          ]
+        }
+      ],
+      "time_of_day": [
+        {
+          "slice": "time_of_day_00-03",
+          "volume": 15886,
+          "auc": 0.551710233592881,
+          "logloss": 0.181552929872585,
+          "ne": 1.009324511451287,
+          "calibration_ratio": 0.7967032299580415,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "time_of_day_04-07",
+          "volume": 16050,
+          "auc": 0.5482660534189789,
+          "logloss": 0.1725661763697563,
+          "ne": 1.008572285043034,
+          "calibration_ratio": 0.8576956961720072,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "time_of_day_08-11",
+          "volume": 15816,
+          "auc": 0.5280807385680325,
+          "logloss": 0.17352695766722795,
+          "ne": 1.015852924737897,
+          "calibration_ratio": 0.8525477075089961,
+          "flags": [
+            "calibration",
+            "auc_below_global"
+          ]
+        },
+        {
+          "slice": "time_of_day_12-15",
+          "volume": 15890,
+          "auc": 0.5468414764465633,
+          "logloss": 0.1689051333843942,
+          "ne": 1.0076428382347653,
+          "calibration_ratio": 0.8802626846969268,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "time_of_day_16-19",
+          "volume": 15571,
+          "auc": 0.5611502962412532,
+          "logloss": 0.17213873572616362,
+          "ne": 1.0017664630456538,
+          "calibration_ratio": 0.8487291217490022,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "time_of_day_20-23",
+          "volume": 15833,
+          "auc": 0.5556488134894197,
+          "logloss": 0.17550469779323707,
+          "ne": 1.0071904526124253,
+          "calibration_ratio": 0.8399004066685087,
+          "flags": [
+            "calibration"
+          ]
+        }
+      ]
+    },
+    "logistic_regression": {
+      "user_segment_decile": [
+        {
+          "slice": "user_segment_decile_0",
+          "volume": 86545,
+          "auc": 0.5743804324983985,
+          "logloss": 0.18135033847340803,
+          "ne": 1.0549926590815935,
+          "calibration_ratio": 0.8682864489498288,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_1",
+          "volume": 3237,
+          "auc": 0.5441560442947405,
+          "logloss": 0.20483653739735627,
+          "ne": 1.1085480520121471,
+          "calibration_ratio": 0.782624743106996,
+          "flags": [
+            "calibration",
+            "auc_below_global"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_2",
+          "volume": 1632,
+          "auc": 0.5503084106761976,
+          "logloss": 0.16037974391634477,
+          "ne": 1.0882009478315882,
+          "calibration_ratio": 0.9860225680255099,
+          "flags": [
+            "auc_below_global"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_3",
+          "volume": 1071,
+          "auc": 0.5335971123143135,
+          "logloss": 0.18739868049723746,
+          "ne": 1.1327050318104586,
+          "calibration_ratio": 0.9238001842512902,
+          "flags": [
+            "auc_below_global"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_4",
+          "volume": 773,
+          "auc": 0.537015276145711,
+          "logloss": 0.21218245314280934,
+          "ne": 1.1040726925077764,
+          "calibration_ratio": 0.6661948623179735,
+          "flags": [
+            "calibration",
+            "auc_below_global"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_5",
+          "volume": 594,
+          "auc": 0.538122968580715,
+          "logloss": 0.19705299260236553,
+          "ne": 1.0962682108541246,
+          "calibration_ratio": 0.7479606214373444,
+          "flags": [
+            "calibration",
+            "auc_below_global"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_6",
+          "volume": 435,
+          "auc": 0.5824209245742092,
+          "logloss": 0.22834551585175167,
+          "ne": 1.0696731602955407,
+          "calibration_ratio": 0.5763258442433047,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_7",
+          "volume": 364,
+          "auc": 0.55209763539283,
+          "logloss": 0.2268216289158391,
+          "ne": 1.1067904381595177,
+          "calibration_ratio": 0.5803721446090525,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_8",
+          "volume": 198,
+          "auc": 0.6180124223602484,
+          "logloss": 0.2825247541513252,
+          "ne": 1.1059274624268438,
+          "calibration_ratio": 0.5084086009550707,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_9",
+          "volume": 197,
+          "auc": 0.6534391534391535,
+          "logloss": 0.17251309584411753,
+          "ne": 1.0155283739395846,
+          "calibration_ratio": 0.839809717159369,
+          "flags": [
+            "calibration"
+          ]
+        }
+      ],
+      "placement_decile": [
+        {
+          "slice": "placement_decile_0",
+          "volume": 87216,
+          "auc": 0.5717939034129567,
+          "logloss": 0.18184942604209595,
+          "ne": 1.0573811097701928,
+          "calibration_ratio": 0.8603166301340318,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "placement_decile_1",
+          "volume": 2885,
+          "auc": 0.5925505640477938,
+          "logloss": 0.21101254223899343,
+          "ne": 1.07542889959776,
+          "calibration_ratio": 0.7686867470011479,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "placement_decile_2",
+          "volume": 1481,
+          "auc": 0.5437395497613104,
+          "logloss": 0.18163619570413758,
+          "ne": 1.0990000076124302,
+          "calibration_ratio": 0.9490209096532862,
+          "flags": [
+            "auc_below_global"
+          ]
+        },
+        {
+          "slice": "placement_decile_3",
+          "volume": 995,
+          "auc": 0.5577279573629939,
+          "logloss": 0.168711833678715,
+          "ne": 1.0841906466942302,
+          "calibration_ratio": 1.0303466290238754,
+          "flags": []
+        },
+        {
+          "slice": "placement_decile_4",
+          "volume": 727,
+          "auc": 0.503985285101165,
+          "logloss": 0.18125472556800615,
+          "ne": 1.1106710651504619,
+          "calibration_ratio": 0.9898388274450554,
+          "flags": [
+            "auc_below_global"
+          ]
+        },
+        {
+          "slice": "placement_decile_5",
+          "volume": 571,
+          "auc": 0.6418181818181818,
+          "logloss": 0.16027549636253666,
+          "ne": 1.0172069294464896,
+          "calibration_ratio": 1.0482188859632948,
+          "flags": []
+        },
+        {
+          "slice": "placement_decile_6",
+          "volume": 404,
+          "auc": 0.5420264824409903,
+          "logloss": 0.20135075181456516,
+          "ne": 1.1053652773082752,
+          "calibration_ratio": 0.8567154533585482,
+          "flags": [
+            "calibration",
+            "auc_below_global"
+          ]
+        },
+        {
+          "slice": "placement_decile_7",
+          "volume": 364,
+          "auc": 0.5419117647058824,
+          "logloss": 0.2808511035873898,
+          "ne": 1.155802368840053,
+          "calibration_ratio": 0.5470984395130168,
+          "flags": [
+            "calibration",
+            "auc_below_global"
+          ]
+        },
+        {
+          "slice": "placement_decile_8",
+          "volume": 202,
+          "auc": 0.6267006802721089,
+          "logloss": 0.1279611380385234,
+          "ne": 0.9570182887570454,
+          "calibration_ratio": 1.1801870326647381,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "placement_decile_9",
+          "volume": 201,
+          "auc": 0.7089120370370371,
+          "logloss": 0.17320475323866383,
+          "ne": 0.9473199894863091,
+          "calibration_ratio": 0.7623399500993805,
+          "flags": [
+            "calibration"
+          ]
+        }
+      ],
+      "pit_impression_decile": [
+        {
+          "slice": "pit_impression_decile_0",
+          "volume": 24291,
+          "auc": 0.5568929624201441,
+          "logloss": 0.18818764738558733,
+          "ne": 1.0644881683639347,
+          "calibration_ratio": 0.8536661508208523,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "pit_impression_decile_1",
+          "volume": 14832,
+          "auc": 0.603327008766462,
+          "logloss": 0.16078458471112222,
+          "ne": 1.0327121177929226,
+          "calibration_ratio": 0.9278579323592763,
+          "flags": []
+        },
+        {
+          "slice": "pit_impression_decile_2",
+          "volume": 10280,
+          "auc": 0.5607202928730834,
+          "logloss": 0.19183992214152049,
+          "ne": 1.0725823693056684,
+          "calibration_ratio": 0.7734727185253448,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "pit_impression_decile_3",
+          "volume": 10056,
+          "auc": 0.5724348339848826,
+          "logloss": 0.180304879682676,
+          "ne": 1.052384147093139,
+          "calibration_ratio": 0.8633342087985502,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "pit_impression_decile_4",
+          "volume": 9091,
+          "auc": 0.5834593693924635,
+          "logloss": 0.18058647279916318,
+          "ne": 1.0484512371110395,
+          "calibration_ratio": 0.8980357366560016,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "pit_impression_decile_5",
+          "volume": 7625,
+          "auc": 0.5914759030241263,
+          "logloss": 0.1891480894181754,
+          "ne": 1.047005844902593,
+          "calibration_ratio": 0.8549538440977249,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "pit_impression_decile_6",
+          "volume": 5938,
+          "auc": 0.5619392714114795,
+          "logloss": 0.2035648409943285,
+          "ne": 1.073984179726436,
+          "calibration_ratio": 0.826268999669653,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "pit_impression_decile_7",
+          "volume": 4697,
+          "auc": 0.571602105204307,
+          "logloss": 0.16780614459790616,
+          "ne": 1.0591397727333842,
+          "calibration_ratio": 0.9299035455371332,
+          "flags": []
+        },
+        {
+          "slice": "pit_impression_decile_8",
+          "volume": 4216,
+          "auc": 0.5558526190275349,
+          "logloss": 0.1858677730397137,
+          "ne": 1.0855688419203877,
+          "calibration_ratio": 0.8375653891937405,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "pit_impression_decile_9",
+          "volume": 4020,
+          "auc": 0.5433840339046797,
+          "logloss": 0.19092744131350664,
+          "ne": 1.1048081044802762,
+          "calibration_ratio": 0.8390523082887161,
+          "flags": [
+            "calibration",
+            "auc_below_global"
+          ]
+        }
+      ],
+      "time_of_day": [
+        {
+          "slice": "time_of_day_00-03",
+          "volume": 15886,
+          "auc": 0.556543835554244,
+          "logloss": 0.19320678327941787,
+          "ne": 1.0741128897199907,
+          "calibration_ratio": 0.8083237244414787,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "time_of_day_04-07",
+          "volume": 16050,
+          "auc": 0.5587889279711088,
+          "logloss": 0.18319082643321782,
+          "ne": 1.0706686229101228,
+          "calibration_ratio": 0.8757809008172712,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "time_of_day_08-11",
+          "volume": 15816,
+          "auc": 0.5723798322516341,
+          "logloss": 0.1802696078974801,
+          "ne": 1.0553254139059582,
+          "calibration_ratio": 0.8798427751221334,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "time_of_day_12-15",
+          "volume": 15890,
+          "auc": 0.5809401772318157,
+          "logloss": 0.17636761018022412,
+          "ne": 1.052161978346974,
+          "calibration_ratio": 0.8883817508216143,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "time_of_day_16-19",
+          "volume": 15571,
+          "auc": 0.5954493533149327,
+          "logloss": 0.17894044137641746,
+          "ne": 1.0413491902173673,
+          "calibration_ratio": 0.8581271155063828,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "time_of_day_20-23",
+          "volume": 15833,
+          "auc": 0.570102173947527,
+          "logloss": 0.18467420770903833,
+          "ne": 1.0598126499578793,
+          "calibration_ratio": 0.8547120685138531,
+          "flags": [
+            "calibration"
+          ]
+        }
+      ]
+    },
+    "lightgbm": {
+      "user_segment_decile": [
+        {
+          "slice": "user_segment_decile_0",
+          "volume": 86545,
+          "auc": 0.587296895980447,
+          "logloss": 0.17095393861081196,
+          "ne": 0.9945123444141684,
+          "calibration_ratio": 0.8128425960375824,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_1",
+          "volume": 3237,
+          "auc": 0.5436783127490479,
+          "logloss": 0.18661890520263077,
+          "ne": 1.0099566535324862,
+          "calibration_ratio": 0.7648929908527898,
+          "flags": [
+            "calibration",
+            "auc_below_global"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_2",
+          "volume": 1632,
+          "auc": 0.5398743298553064,
+          "logloss": 0.1473391245052347,
+          "ne": 0.9997183623319941,
+          "calibration_ratio": 0.9943042967202413,
+          "flags": [
+            "auc_below_global"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_3",
+          "volume": 1071,
+          "auc": 0.5603915035401915,
+          "logloss": 0.16554310201295072,
+          "ne": 1.0006020540488574,
+          "calibration_ratio": 0.8417377508308926,
+          "flags": [
+            "calibration",
+            "auc_below_global"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_4",
+          "volume": 773,
+          "auc": 0.5465261457109283,
+          "logloss": 0.19532268894993393,
+          "ne": 1.0163443956021614,
+          "calibration_ratio": 0.7065684376876394,
+          "flags": [
+            "calibration",
+            "auc_below_global"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_5",
+          "volume": 594,
+          "auc": 0.5638542795232936,
+          "logloss": 0.1806091323662996,
+          "ne": 1.0047858080625882,
+          "calibration_ratio": 0.7753514302034809,
+          "flags": [
+            "calibration",
+            "auc_below_global"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_6",
+          "volume": 435,
+          "auc": 0.6374695863746959,
+          "logloss": 0.21559293231372378,
+          "ne": 1.0099343198625568,
+          "calibration_ratio": 0.6069279878111898,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_7",
+          "volume": 364,
+          "auc": 0.6111365369946605,
+          "logloss": 0.20757002966049007,
+          "ne": 1.0128510458848716,
+          "calibration_ratio": 0.6229138417607426,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_8",
+          "volume": 198,
+          "auc": 0.5850155279503105,
+          "logloss": 0.2695911488831185,
+          "ne": 1.055299582766299,
+          "calibration_ratio": 0.46963000564243373,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "user_segment_decile_9",
+          "volume": 197,
+          "auc": 0.6051587301587302,
+          "logloss": 0.1677830382292029,
+          "ne": 0.9876840662665297,
+          "calibration_ratio": 0.8106448695343637,
+          "flags": [
+            "calibration"
+          ]
+        }
+      ],
+      "placement_decile": [
+        {
+          "slice": "placement_decile_0",
+          "volume": 87216,
+          "auc": 0.5845250510269168,
+          "logloss": 0.1711909114293984,
+          "ne": 0.9954061436954192,
+          "calibration_ratio": 0.8114775840688586,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "placement_decile_1",
+          "volume": 2885,
+          "auc": 0.5746535355039459,
+          "logloss": 0.19732645329316806,
+          "ne": 1.005677521700346,
+          "calibration_ratio": 0.7171592368008202,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "placement_decile_2",
+          "volume": 1481,
+          "auc": 0.5717885962148932,
+          "logloss": 0.16497267062871296,
+          "ne": 0.9981764128781984,
+          "calibration_ratio": 0.8664435669497867,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "placement_decile_3",
+          "volume": 995,
+          "auc": 0.6192214111922141,
+          "logloss": 0.1529953611209617,
+          "ne": 0.9831920849774984,
+          "calibration_ratio": 0.9354637477420169,
+          "flags": []
+        },
+        {
+          "slice": "placement_decile_4",
+          "volume": 727,
+          "auc": 0.48630696913958715,
+          "logloss": 0.16549443128535773,
+          "ne": 1.0140970156566393,
+          "calibration_ratio": 0.8899669951898525,
+          "flags": [
+            "calibration",
+            "auc_below_global"
+          ]
+        },
+        {
+          "slice": "placement_decile_5",
+          "volume": 571,
+          "auc": 0.6843290043290043,
+          "logloss": 0.1528252351323283,
+          "ne": 0.9699229869752566,
+          "calibration_ratio": 0.9116062789724226,
+          "flags": []
+        },
+        {
+          "slice": "placement_decile_6",
+          "volume": 404,
+          "auc": 0.6213298791018997,
+          "logloss": 0.18026394595973164,
+          "ne": 0.9896039861721984,
+          "calibration_ratio": 0.7568000677190884,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "placement_decile_7",
+          "volume": 364,
+          "auc": 0.6024509803921569,
+          "logloss": 0.2527192508015594,
+          "ne": 1.0400297702125203,
+          "calibration_ratio": 0.502035812310176,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "placement_decile_8",
+          "volume": 202,
+          "auc": 0.6879251700680271,
+          "logloss": 0.1264555614707799,
+          "ne": 0.9457581176414931,
+          "calibration_ratio": 1.1297770447340096,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "placement_decile_9",
+          "volume": 201,
+          "auc": 0.5868055555555555,
+          "logloss": 0.18268023897283675,
+          "ne": 0.999144878112233,
+          "calibration_ratio": 0.7213084108920109,
+          "flags": [
+            "calibration"
+          ]
+        }
+      ],
+      "pit_impression_decile": [
+        {
+          "slice": "pit_impression_decile_0",
+          "volume": 24291,
+          "auc": 0.5861417664418073,
+          "logloss": 0.1762365264856841,
+          "ne": 0.9968863519143805,
+          "calibration_ratio": 0.7836109968485941,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "pit_impression_decile_1",
+          "volume": 14832,
+          "auc": 0.6101172878225057,
+          "logloss": 0.15337659051120683,
+          "ne": 0.9851309059961731,
+          "calibration_ratio": 0.8970464945782776,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "pit_impression_decile_2",
+          "volume": 10280,
+          "auc": 0.5739552995881331,
+          "logloss": 0.17885090735082895,
+          "ne": 0.9999604243860453,
+          "calibration_ratio": 0.7657202094097548,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "pit_impression_decile_3",
+          "volume": 10056,
+          "auc": 0.5739087606737276,
+          "logloss": 0.17088674400002926,
+          "ne": 0.9974133847652797,
+          "calibration_ratio": 0.8084746563819037,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "pit_impression_decile_4",
+          "volume": 9091,
+          "auc": 0.5860203732864588,
+          "logloss": 0.17120938769896876,
+          "ne": 0.9940096373532978,
+          "calibration_ratio": 0.8252077682200393,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "pit_impression_decile_5",
+          "volume": 7625,
+          "auc": 0.5918011240029005,
+          "logloss": 0.17999552351990863,
+          "ne": 0.9963429488573918,
+          "calibration_ratio": 0.7711186001683458,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "pit_impression_decile_6",
+          "volume": 5938,
+          "auc": 0.5680889577993249,
+          "logloss": 0.19080670775970868,
+          "ne": 1.0066737680173456,
+          "calibration_ratio": 0.735972402278198,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "pit_impression_decile_7",
+          "volume": 4697,
+          "auc": 0.6020912272141621,
+          "logloss": 0.15655412699981114,
+          "ne": 0.9881205654797119,
+          "calibration_ratio": 0.9260282213620195,
+          "flags": []
+        },
+        {
+          "slice": "pit_impression_decile_8",
+          "volume": 4216,
+          "auc": 0.5503210430073244,
+          "logloss": 0.1713915320567571,
+          "ne": 1.0010197245439671,
+          "calibration_ratio": 0.8366738647760521,
+          "flags": [
+            "calibration",
+            "auc_below_global"
+          ]
+        },
+        {
+          "slice": "pit_impression_decile_9",
+          "volume": 4020,
+          "auc": 0.5498305232255447,
+          "logloss": 0.1737202877847928,
+          "ne": 1.0052383279056054,
+          "calibration_ratio": 0.818327614436167,
+          "flags": [
+            "calibration",
+            "auc_below_global"
+          ]
+        }
+      ],
+      "time_of_day": [
+        {
+          "slice": "time_of_day_00-03",
+          "volume": 15886,
+          "auc": 0.5805159076978956,
+          "logloss": 0.1797683087633284,
+          "ne": 0.9994030971811333,
+          "calibration_ratio": 0.7660861877068288,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "time_of_day_04-07",
+          "volume": 16050,
+          "auc": 0.5691491336438145,
+          "logloss": 0.17095574746452608,
+          "ne": 0.9991600468222187,
+          "calibration_ratio": 0.8173764369675512,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "time_of_day_08-11",
+          "volume": 15816,
+          "auc": 0.5815896183779189,
+          "logloss": 0.16986229272903972,
+          "ne": 0.9943994246841353,
+          "calibration_ratio": 0.8184984624626158,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "time_of_day_12-15",
+          "volume": 15890,
+          "auc": 0.5891508889712317,
+          "logloss": 0.166425616634776,
+          "ne": 0.9928507046567414,
+          "calibration_ratio": 0.8426419371815961,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "time_of_day_16-19",
+          "volume": 15571,
+          "auc": 0.5996093868193145,
+          "logloss": 0.170539959541009,
+          "ne": 0.9924623377571321,
+          "calibration_ratio": 0.8134559880088051,
+          "flags": [
+            "calibration"
+          ]
+        },
+        {
+          "slice": "time_of_day_20-23",
+          "volume": 15833,
+          "auc": 0.5890433163605215,
+          "logloss": 0.17336722239921823,
+          "ne": 0.9949238589735129,
+          "calibration_ratio": 0.8015322144710758,
+          "flags": [
+            "calibration"
+          ]
+        }
+      ]
+    }
+  },
+  "two_stage": {
+    "catalog_size": 278799,
+    "ad_in_catalog": 0.7120750887874175,
+    "popular_ads_recall_at_k": {
+      "10": 0.06621004566210045,
+      "50": 0.14485032978183662,
+      "100": 0.19101978691019786
+    },
+    "exact_search_recall_at_k": {
+      "10": 0.0,
+      "50": 0.0,
+      "100": 0.0
+    },
+    "num_queries": 3942,
+    "search_k": 100,
+    "recall_at_k": {
+      "10": 0.0,
+      "50": 0.0,
+      "100": 0.0
+    },
+    "mrr_on_shortlist": 0.0,
+    "precision_at_1": 0.0,
+    "cap_note": "Retrieval recall@k caps the achievable top-line quality: a positive whose ad is not retrieved can never be ranked by the downstream ranker, however good it is."
+  }
+}
