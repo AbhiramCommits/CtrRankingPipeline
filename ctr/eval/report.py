@@ -131,13 +131,19 @@ def evaluate_retrieval_stage(
     context_numeric = torch.from_numpy(numeric)
     retrieved_ids, _ = service.retrieve((context_cats, context_numeric), k=search_k)
 
-    ranks = []
-    for true_id, candidates in zip(true_ids, retrieved_ids):
-        try:
-            ranks.append(candidates.index(true_id) + 1)
-        except ValueError:
-            ranks.append(-1)
-    ranks = np.array(ranks, dtype=np.int64)
+    def ranks_in(results: list[list[str]]) -> np.ndarray:
+        return np.array(
+            [
+                ids.index(true_id) + 1 if true_id in ids else -1
+                for true_id, ids in zip(true_ids, results)
+            ],
+            dtype=np.int64,
+        )
+
+    ranks = ranks_in(retrieved_ids)
+    exact = RetrievalIndex.from_artifacts(model, retrieval_artifacts, use_ivf=False)
+    exact_ids, _ = exact.retrieve((context_cats, context_numeric), k=search_k)
+    exact_ranks = ranks_in(exact_ids)
 
     hit = ranks > 0
 
@@ -155,6 +161,9 @@ def evaluate_retrieval_stage(
         "catalog_size": len(service.ad_ids),
         "ad_in_catalog": float(np.mean(np.isin(true_ids, service.ad_ids))),
         "popular_ads_recall_at_k": popular_recall,
+        "exact_search_recall_at_k": {
+            int(k): recall_at(exact_ranks, k) for k in recall_ks
+        },
         "num_queries": len(true_ids),
         "search_k": int(search_k),
         "recall_at_k": {int(k): recall_at(ranks, k) for k in recall_ks},
