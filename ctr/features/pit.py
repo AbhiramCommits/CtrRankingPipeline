@@ -75,9 +75,8 @@ def add_pit_features(
         prior_ctr: global CTR of the train split, used as the smoothing
             prior. Must be fitted on train only.
 
-    The aggregates are computed independently within each split: a row in
-    the validation split sees validation-period history only, which is the
-    conservative (cold-start) reading of the production contract.
+    Pass all splits together. The window only looks back, so early test rows
+    can use the clicks that came before them, as a live system would.
     """
     if cfg.window_seconds < 1:
         raise ValueError("window_seconds must be >= 1")

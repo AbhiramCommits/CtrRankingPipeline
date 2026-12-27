@@ -34,6 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import httpx
 import numpy as np
+import pandas as pd
 
 from ctr.retrieval.two_tower import CONTEXT_FIELDS
 from ctr.serving.app import NUMERIC_DIM
@@ -41,6 +42,7 @@ from ctr.serving.app import NUMERIC_DIM
 logger = logging.getLogger(__name__)
 
 DEFAULT_BATCH_SIZES = (1, 8, 32, 128, 512)
+REAL_REQUESTS: list[dict] = []
 
 
 def parse_args(argv=None) -> argparse.Namespace:
@@ -53,16 +55,40 @@ def parse_args(argv=None) -> argparse.Namespace:
     )
     parser.add_argument("--sweep-iterations", type=int, default=25)
     parser.add_argument("--output-dir", default="artifacts/bench")
+    parser.add_argument("--features-root", default="data/features")
+    parser.add_argument("--artifacts", default="artifacts")
     return parser.parse_args(argv)
 
 
 def make_request() -> dict:
+    """A request built from a test row, or a random one if there is no test data."""
+    return random.choice(REAL_REQUESTS) if REAL_REQUESTS else random_request()
+
+
+def random_request() -> dict:
     """A random plausible request (values land in OOV when unseen, fine)."""
     context = {}
     for field in CONTEXT_FIELDS:
         context[field] = f"{random.getrandbits(32):08x}" if random.random() < 0.95 else None
     numeric = [round(random.uniform(0.0, 8.0), 4) for _ in range(NUMERIC_DIM)]
     return {"context_categorical": context, "numeric_features": numeric}
+
+
+def load_real_requests(features_root: str, artifacts: str, n: int = 2000) -> list[dict]:
+    """Turn test rows back into requests, with the values the model was trained on."""
+    frame = pd.read_parquet(Path(features_root) / "test").sample(n, random_state=42)
+    columns = {}
+    for field in CONTEXT_FIELDS:
+        vocab = pd.read_parquet(Path(artifacts) / "vocab" / field)
+        names = dict(zip(vocab["index"], vocab["value"]))
+        columns[field] = [names.get(i) for i in frame[f"{field}_idx"]]
+    return [
+        {
+            "context_categorical": {f: columns[f][i] for f in CONTEXT_FIELDS},
+            "numeric_features": [float(x) for x in numeric],
+        }
+        for i, numeric in enumerate(frame["numeric_features"])
+    ]
 
 
 def _percentile(values: list[float], p: float) -> float:
@@ -86,6 +112,7 @@ def run_load_test(client: httpx.Client, concurrency: int, duration: float) -> di
         while time.perf_counter() < stop_at:
             start = time.perf_counter()
             response = client.post("/rank", json=make_request(), timeout=30.0)
+            response.raise_for_status()
             elapsed_ms = (time.perf_counter() - start) * 1000.0
             data = response.json()
             with lock:
@@ -201,6 +228,9 @@ def main(argv=None) -> int:
     )
     batch_sizes = [int(x) for x in args.batch_sizes.split(",") if x.strip()]
 
+    if (Path(args.features_root) / "test").exists():
+        REAL_REQUESTS.extend(load_real_requests(args.features_root, args.artifacts))
+    logger.info("requests come from %s", "test rows" if REAL_REQUESTS else "random values")
     with httpx.Client(base_url=args.url) as client:
         health = client.get("/healthz", timeout=10.0)
         health.raise_for_status()
@@ -220,7 +250,11 @@ def main(argv=None) -> int:
 
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
-    payload = {"load_test": load, "batch_sweep": sweep}
+    payload = {
+        "requests_from": "test rows" if REAL_REQUESTS else "random values",
+        "load_test": load,
+        "batch_sweep": sweep,
+    }
     with open(output_dir / "results.json", "w", encoding="utf-8") as handle:
         json.dump(payload, handle, indent=2)
     with open(output_dir / "results.md", "w", encoding="utf-8") as handle:

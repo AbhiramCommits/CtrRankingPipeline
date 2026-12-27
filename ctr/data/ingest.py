@@ -27,7 +27,10 @@ Why time-based splits matter for CTR models
   temporal split lets us measure how models degrade as data ages and when
   retraining is actually needed.
 
-The event timestamp is assigned deterministically: the CRC-32 of the
+Real Criteo logs (a ``.parquet`` file from ``scripts/download_criteo.py``)
+bring their own day. The TSV format has none, so there the day is made up and
+only the synthetic drift makes the split behave like time. In that case the
+event timestamp is assigned deterministically: the CRC-32 of the
 tab-joined feature string decides the day and the intra-day second, so a
 given raw file always produces the same splits regardless of cluster
 topology or task partitioning. :mod:`ctr.data.synthetic` uses the identical
@@ -175,6 +178,21 @@ def add_event_time(df: DataFrame, base_ts: str, days: int = 21) -> DataFrame:
     )
 
 
+def add_real_day(df: DataFrame, base_ts: str) -> DataFrame:
+    """Use the ``event_day`` column that comes with the data.
+
+    The Criteo logs give the day but not the time, so every row is stamped
+    midnight. Point-in-time windows end strictly before a row's timestamp, so
+    a row then only sees clicks from earlier days.
+    """
+    event_ts = F.to_timestamp(F.lit(base_ts)) + F.make_interval(
+        F.lit(0), F.lit(0), F.lit(0), F.col(DAY_COLUMN).cast("int")
+    )
+    return df.withColumn(EVENT_TS_COLUMN, event_ts).withColumn(
+        DS_COLUMN, F.date_format(F.col(EVENT_TS_COLUMN), "yyyy-MM-dd")
+    )
+
+
 def assign_split(
     df: DataFrame, train_days: int, validation_days: int, test_days: int
 ) -> DataFrame:
@@ -287,10 +305,14 @@ def run(spark: SparkSession, cfg: IngestConfig) -> dict[str, Any]:
             f"({cfg.train_days} + {cfg.validation_days} + {cfg.test_days} != {cfg.days})"
         )
 
-    logger.info("Reading raw TSV from %s", cfg.raw_path)
-    df = read_raw(spark, cfg.raw_path)
-    df = normalize_missing(df)
-    df = add_event_time(df, cfg.base_ts, cfg.days)
+    logger.info("Reading raw data from %s", cfg.raw_path)
+    if cfg.raw_path.endswith(".parquet"):
+        df = add_real_day(
+            normalize_missing(spark.read.parquet(cfg.raw_path)), cfg.base_ts
+        )
+    else:
+        df = normalize_missing(read_raw(spark, cfg.raw_path))
+        df = add_event_time(df, cfg.base_ts, cfg.days)
     df = assign_split(df, cfg.train_days, cfg.validation_days, cfg.test_days)
 
     stats = compute_stats(df)
@@ -318,8 +340,9 @@ def build_spark_session(conf: Mapping[str, Any]) -> SparkSession:
         SparkSession.builder.appName(spark_conf.get("app_name", "ctr-ingest"))
         .master(spark_conf.get("master", "local[*]"))
     )
-    if spark_conf.get("driver_memory"):
-        builder = builder.config("spark.driver.memory", str(spark_conf["driver_memory"]))
+    memory = os.environ.get("CTR_SPARK_MEMORY") or spark_conf.get("driver_memory")
+    if memory:
+        builder = builder.config("spark.driver.memory", str(memory))
     for key, value in (spark_conf.get("properties") or {}).items():
         builder = builder.config(str(key), str(value))
     return builder.getOrCreate()

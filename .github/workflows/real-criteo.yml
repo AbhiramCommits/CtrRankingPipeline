@@ -1,0 +1,68 @@
+name: real-criteo
+
+# Trains and scores the pipeline on real Criteo logs and on synthetic data.
+# Started by hand, because it takes about an hour.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["feat/real-criteo"]
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        data: [criteo, synthetic]
+    env:
+      CTR_SPARK_MEMORY: 7g
+      OMP_NUM_THREADS: "4"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -e ".[dev]"
+      - name: Real data
+        if: matrix.data == 'criteo'
+        run: |
+          python scripts/download_criteo.py
+          python scripts/run_ingest.py --raw data/raw/criteo.parquet --base-ts "2015-02-15 00:00:00" 2>&1 | tee ingest.log
+      - name: Synthetic data
+        if: matrix.data == 'synthetic'
+        run: make data PYTHON=python 2>&1 | tee ingest.log
+      - run: make features PYTHON=python
+      - run: make train PYTHON=python
+      - run: make eval PYTHON=python
+      - name: Load test
+        run: |
+          uvicorn ctr.serving.app:app --port 8000 --log-level warning &
+          for _ in $(seq 60); do curl -sf localhost:8000/healthz && break; sleep 1; done
+          python scripts/benchmark.py --duration 30
+      - name: Collect results
+        if: always()
+        run: |
+          mkdir -p out
+          cp artifacts/eval/* artifacts/bench/results.* out/ || true
+          cp artifacts/retrieval/benchmark.json out/faiss.json || true
+          cp artifacts/retrieval/metrics.json out/retrieval_training.json || true
+          cp artifacts/ranker/metrics.json out/dlrm_training.json || true
+          cp artifacts/ranker/comparison.json out/ || true
+          cp artifacts/feature_stats.json out/ || true
+          grep -E "split=|day=" ingest.log | sed 's/^.*\] //' > out/data.txt || true
+          lscpu | grep -E '^(Model name|CPU\(s\))' > out/machine.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.data }}
+          path: out/

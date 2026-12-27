@@ -79,11 +79,18 @@ def predict_dlrm(
     return np.concatenate(outputs)
 
 
+def recall_at(ranks: np.ndarray, k: int) -> float:
+    """Share of queries whose ad ranks in the top k; rank -1 means not found."""
+    ranks = np.asarray(ranks)
+    return float(np.mean((ranks > 0) & (ranks <= k)))
+
+
 def evaluate_retrieval_stage(
     frame: pd.DataFrame,
     retrieval_artifacts: str,
     recall_ks: Sequence[int] = (10, 50, 100),
     search_k: int = 100,
+    train_frame: pd.DataFrame | None = None,
 ) -> dict[str, Any]:
     """Retrieval recall@k on test positives + shortlist ranking stats.
 
@@ -133,10 +140,24 @@ def evaluate_retrieval_stage(
     ranks = np.array(ranks, dtype=np.int64)
 
     hit = ranks > 0
+
+    # Showing everyone the most-clicked training ads is the bar to beat.
+    popular_recall = None
+    if train_frame is not None:
+        columns = [f"{f}_idx" for f in AD_IDENTITY_FIELDS]
+        clicked = train_frame[train_frame["label"] == 1]
+        top = clicked[columns].value_counts().index[:search_k]
+        position = {"|".join(map(str, ad)): i + 1 for i, ad in enumerate(top)}
+        popular = np.array([position.get(ad, -1) for ad in true_ids])
+        popular_recall = {int(k): recall_at(popular, k) for k in recall_ks}
+
     return {
+        "catalog_size": len(service.ad_ids),
+        "ad_in_catalog": float(np.mean(np.isin(true_ids, service.ad_ids))),
+        "popular_ads_recall_at_k": popular_recall,
         "num_queries": len(true_ids),
         "search_k": int(search_k),
-        "recall_at_k": {int(k): float(np.mean(ranks <= k)) for k in recall_ks},
+        "recall_at_k": {int(k): recall_at(ranks, k) for k in recall_ks},
         "mrr_on_shortlist": float(np.mean(1.0 / ranks[hit])) if hit.any() else 0.0,
         "precision_at_1": float(np.mean(ranks == 1)),
         "cap_note": (
@@ -185,7 +206,9 @@ def render_markdown(
     for slice_kind in ("user_segment_decile", "placement_decile",
                        "pit_impression_decile", "time_of_day"):
         for model_name, tables in slice_tables.items():
-            rows = tables[slice_kind]
+            rows = tables.get(slice_kind)
+            if rows is None:
+                continue
             lines.append("")
             lines.append(f"### {slice_kind} — {model_name}")
             lines.append("")
@@ -207,6 +230,8 @@ def render_markdown(
     lines.append(f"- test positive queries: {retrieval['num_queries']}")
     for k, recall in retrieval["recall_at_k"].items():
         lines.append(f"- retrieval recall@{k}: {recall:.4f}")
+    for k, recall in (retrieval.get("popular_ads_recall_at_k") or {}).items():
+        lines.append(f"- most-clicked ads recall@{k}: {recall:.4f}")
     lines.append(f"- shortlist MRR@{retrieval['search_k']}: {retrieval['mrr_on_shortlist']:.4f}")
     lines.append(f"- shortlist precision@1: {retrieval['precision_at_1']:.4f}")
     lines.append(f"- {retrieval['cap_note']}")

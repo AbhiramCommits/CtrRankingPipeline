@@ -167,8 +167,9 @@ class RetrievalIndex:
         ).cpu().numpy()
         ids, scores = search(self.index, vectors, k)
         return (
-            [[self.ad_ids[i] for i in row] for row in ids],
-            [row.tolist() for row in scores],
+            # FAISS pads short results with -1, which would index the last ad.
+            [[self.ad_ids[i] for i in row if i >= 0] for row in ids],
+            [row[found >= 0].tolist() for row, found in zip(scores, ids)],
         )
 
     @classmethod

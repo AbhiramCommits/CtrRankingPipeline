@@ -4,6 +4,8 @@ spark:
   master: "local[*]"
   driver_memory: "2g"
   properties:
+    spark.driver.maxResultSize: "0"
+    spark.sql.execution.arrow.pyspark.enabled: "true"
     spark.sql.shuffle.partitions: "8"
     spark.ui.enabled: "false"
     spark.sql.session.timeZone: "UTC"

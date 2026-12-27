@@ -163,6 +163,8 @@ def build_slices(
         ),
         ("time_of_day", time_of_day_buckets(frame["event_ts"])),
     ):
+        if name == "time_of_day" and len(np.unique(values)) == 1:
+            continue  # the real logs have a day but no time
         rows = _bucket_rows(y_true, y_score, values, name)
         tables[name] = flag_slices(rows, global_auc)
     return tables
